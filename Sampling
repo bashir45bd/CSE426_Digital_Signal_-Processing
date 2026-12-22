@@ -1,0 +1,25 @@
+clc;
+clear;
+close all;
+
+% Analog signal
+t = 0:0.001:1;
+f = 5;
+x = sin(2*pi*f*t);
+
+% Sampling
+Fs = 50;
+Ts = 1/Fs;
+n = 0:Ts:1;
+xs = sin(2*pi*f*n);
+
+% Plot
+plot(t, x, 'b', 'LineWidth', 1.5);
+hold on;
+stem(n, xs, 'r', 'filled', 'LineWidth', 1);
+
+grid on;
+title('Step 1: Sampling');
+xlabel('Time (s)');
+ylabel('Amplitude');
+legend('Analog Signal', 'Sampled Signal');

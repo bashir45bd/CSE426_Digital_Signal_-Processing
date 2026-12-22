@@ -1,0 +1,50 @@
+clc;
+clear;
+close all;
+
+% Analog sinusoidal signal
+t = 0:0.001:1;
+x = sin(2*pi*5*t);
+
+% Sampling
+Fs = 50;
+n = 0:1/Fs:1;
+xs = sin(2*pi*5*n);
+
+% Quantization
+L = 8;
+xmin = -1;
+xmax = 1;
+Delta = (xmax - xmin)/L;
+
+q = floor((xs - xmin)/Delta);
+q = min(max(q, 0), L-1);
+
+xq = xmin + (q + 0.5)*Delta;
+
+% Combined plots
+figure;
+
+% Sampling plot
+subplot(2,1,1);
+plot(t, x, 'b', 'LineWidth', 1.5);
+hold on;
+stem(n, xs, 'r', 'filled');
+
+grid on;
+title('Sampling');
+xlabel('Time (s)');
+ylabel('Amplitude');
+legend('Analog Signal', 'Sampled Signal');
+
+% Quantization plot
+subplot(2,1,2);
+stem(n, xs, 'b', 'filled');
+hold on;
+stairs(n, xq, 'r', 'LineWidth', 1.5);
+
+grid on;
+title('Quantization');
+xlabel('Time (s)');
+ylabel('Amplitude');
+legend('Sampled Signal', 'Quantized Signal');

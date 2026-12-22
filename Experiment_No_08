@@ -1,0 +1,24 @@
+%Experiment Name: Generation and Plotting of a Discrete-Time Signal Using Unit Step
+Functions in MATLAB.
+
+clc;
+clear;
+close all;
+% Define the range of n
+n = -10:10;
+% Generate unit step signals
+u1 = (n+3 >= 0);
+u2 = (n-4 >= 0);
+% Generate the required signal
+x = u1 - u2;
+% Plot the signal
+stem(n, x, 'filled', 'LineWidth', 1.5);
+% Add title and labels
+title('Discrete-Time Signal');
+xlabel('n');
+ylabel('x[n]');
+% Set axis limits
+xlim([-10 10]);
+ylim([-0.2 1.2]);
+% Add grid
+grid on;

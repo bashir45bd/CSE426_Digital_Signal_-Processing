@@ -1,0 +1,17 @@
+clc;
+clear;
+close all;
+
+t = 0:0.005:1;
+f = 5;
+
+x = cos(2*pi*f*t);
+
+plot(t, x, 'g', 'LineWidth', 1.5);
+grid on;
+
+title('Sinusoidal Signal');
+xlabel('Time (s)');
+ylabel('Amplitude');
+
+axis([0 1 -1.2 1.2]);

@@ -1,0 +1,37 @@
+clc;
+clear;
+close all;
+
+% Analog signal
+t = 0:0.001:1;
+f = 5;
+x = sin(2*pi*f*t);
+
+% Sampling
+Fs = 50;
+n = 0:1/Fs:1;
+xs = sin(2*pi*5*n);
+
+% Quantization
+L = 8;
+xmin = -1;
+xmax = 1;
+Delta = (xmax - xmin)/L;
+
+q = floor((xs - xmin)/Delta);
+q = min(max(q, 0), L-1);
+
+xq = xmin + (q + 0.5)*Delta;
+
+% Plot
+plot(t, x, 'g', 'LineWidth', 1.5);
+hold on;
+stem(n, xs, 'b', 'filled');
+hold on;
+stairs(n, xq, 'r', 'LineWidth', 1.5);
+
+grid on;
+title('Step 2: Quantization');
+xlabel('Time (s)');
+ylabel('Amplitude');
+legend('Sampled Signal', 'Quantized Signal');
