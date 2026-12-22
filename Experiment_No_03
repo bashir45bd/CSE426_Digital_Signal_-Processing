@@ -1,0 +1,53 @@
+% Experiment Name: Plotting the Continuous-Time Approximation and Both Sampled Signals
+at 5 Hz and 20 Hz Using MATLAB.
+
+clc;
+clear;
+close all;
+% Signal parameters
+A = 1;
+f = 1.2;
+T = 5;
+% Continuous-time approximation
+t = 0:0.001:T;
+x = A*sin(2*pi*f*t);
+% Sampling frequency 5 Hz
+Fs1 = 5;
+t1 = 0:1/Fs1:T;
+x1 = A*sin(2*pi*f*t1);
+% Sampling frequency 20 Hz
+Fs2 = 20;
+t2 = 0:1/Fs2:T;
+x2 = A*sin(2*pi*f*t2);
+% Plot all signals
+figure;
+% Continuous-time signal
+subplot(3,1,1);
+plot(t,x,'b','LineWidth',1.5);
+title('Continuous-Time Approximation');
+xlabel('Time (Seconds)');
+ylabel('Amplitude');
+grid on;
+xlim([0 T]);
+% Sampled signal at 5 Hz
+subplot(3,1,2);
+plot(t,x,'b--');
+hold on;
+stem(t1,x1,'r','filled');
+title('Sampled Signal at 5 Hz');
+xlabel('Time (Seconds)');
+ylabel('Amplitude');
+legend('Continuous Signal','Sampled Signal');
+grid on;
+xlim([0 T]);
+% Sampled signal at 20 Hz
+subplot(3,1,3);
+plot(t,x,'b--');
+hold on;
+stem(t2,x2,'g','filled');
+title('Sampled Signal at 20 Hz');
+xlabel('Time (Seconds)');
+ylabel('Amplitude');
+legend('Continuous Signal','Sampled Signal');
+grid on;
+xlim([0 T]);

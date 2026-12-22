@@ -1,0 +1,41 @@
+% Compare the two sampling rates and determine which one represents the
+waveform more clearly.
+
+clc;
+clear;
+close all;
+
+% Signal parameters
+A = 1;
+f = 1.2;
+T = 5;
+
+% Two sampling rates
+Fs1 = 10;
+Fs2 = 100;
+
+% Time vectors
+t1 = 0:1/Fs1:T;
+t2 = 0:1/Fs2:T;
+
+% Generate signals
+x1 = A * sin(2*pi*f*t1);
+x2 = A * sin(2*pi*f*t2);
+
+% Plot first sampling rate
+figure;
+
+subplot(2,1,1);
+plot(t1, x1, 'r-o', 'LineWidth', 1.2);
+title('Sampling Frequency = 10 Hz');
+xlabel('Time (Seconds)');
+ylabel('Amplitude');
+grid on;
+
+% Plot second sampling rate
+subplot(2,1,2);
+plot(t2, x2, 'b', 'LineWidth', 1.5);
+title('Sampling Frequency = 100 Hz');
+xlabel('Time (Seconds)');
+ylabel('Amplitude');
+grid on;

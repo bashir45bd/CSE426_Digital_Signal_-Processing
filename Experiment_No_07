@@ -1,0 +1,23 @@
+% Experiment Name: Plotting a Unit Step Signal Using MATLAB for -10 ≤ n ≤ 10.
+
+clc;
+clear;
+close all;
+% Define the range of n
+n = -10:10;
+% Generate unit step signal
+x = (n >= 0);
+% Plot the unit step signal
+stem(n, x, 'filled', 'LineWidth', 1.5);
+% Add title and labels
+title('Unit Step Signal');
+xlabel('n');
+ylabel('u[n]');
+% Set axis limits
+xlim([-10 10]);
+ylim([-0.2 1.2]);
+% Add grid
+grid on;
+% Indicate signal values
+text(-5, 0.15, 'u[n] = 0 for n < 0');
+text(1, 0.85, 'u[n] = 1 for n >= 0');

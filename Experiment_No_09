@@ -1,0 +1,37 @@
+%Unit Impulse (Delta) Signal and Shifted Delta Signal
+
+clc;
+clear;
+close all;
+
+% Define range of n
+n = -10:10;
+
+% Generate delta signals
+x1 = (n == 0);
+x2 = (n == 4);
+
+% Plot both signals in the same figure
+figure;
+
+stem(n, x1, 'b-o', 'LineWidth', 1.5);
+hold on;
+
+stem(n, x2, 'r-*', 'LineWidth', 1.5);
+
+% Add title and labels
+title('Unit Impulse and Shifted Delta Signals');
+xlabel('n');
+ylabel('Amplitude');
+
+% Add legend
+legend('\delta[n]', '\delta[n-4]');
+
+% Grid
+grid on;
+
+% Axis limits
+xlim([-10 10]);
+ylim([0 1.5]);
+
+hold off;

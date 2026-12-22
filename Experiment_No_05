@@ -1,0 +1,34 @@
+%Plot Two Discrete-Time Signals in the Same Figure
+
+clc;
+clear;
+close all;
+
+% Define range of n
+n = -20:20;
+
+% Generate discrete signals
+x1 = sin(0.2*pi*n);
+x2 = sin(0.4*pi*n);
+
+% Plot both signals in the same figure
+figure;
+
+stem(n, x1, 'b-o', 'LineWidth', 1.5);
+hold on;
+
+stem(n, x2, 'r-*', 'LineWidth', 1.5);
+
+% Add title and labels
+title('Comparison of Two Discrete-Time Signals');
+xlabel('n');
+ylabel('Amplitude');
+
+% Add legend
+legend('x1[n] = sin(0.2\pi n)', 'x2[n] = sin(0.4\pi n)');
+
+% Grid
+grid on;
+
+% Hold off
+hold off;
